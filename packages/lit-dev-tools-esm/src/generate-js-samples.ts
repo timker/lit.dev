@@ -137,7 +137,9 @@ const tsCompileOpts: InvokeTypeScriptOpts = {
     const jsPath = pathlib.relative(process.cwd(), filepath);
     const playgroundCommentRegexp =
       /\/\*\s*(playground-(fold|hide)(-end)?)\s\*\//g;
-    const tsPath = jsPath
+    // Normalize path separators to forward slashes for consistent pattern matching
+    const normalizedJsPath = jsPath.split(pathlib.sep).join('/');
+    const tsPath = normalizedJsPath
       .replace(/^samples\/js\//, 'samples/')
       .replace(/\.js$/, '.ts')
       .replace(/\.jsx$/, '.tsx');

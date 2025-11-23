@@ -277,7 +277,9 @@ export const playgroundPlugin = (
    *   {% endswitchable-sample %}
    */
   eleventyConfig.addPairedShortcode('switchable-sample', (content: string) => {
-    const match = content.match(
+    // Normalize line endings to \n for consistent regex matching on Windows
+    const normalizedContent = content.replace(/\r\n/g, '\n');
+    const match = normalizedContent.match(
       /^\s*\n\n\s*```ts\n(.+)\n\s*```\s+```js\n(.+)\n\s*```\s*$/s
     );
     if (match === null) {
@@ -287,7 +289,7 @@ export const playgroundPlugin = (
           ' There also must be a blank line between the {% switchable-sample %} and the ```ts block.'
       );
     }
-    return `<litdev-switchable-sample>${content}</litdev-switchable-sample>`;
+    return `<litdev-switchable-sample>${normalizedContent}</litdev-switchable-sample>`;
   });
 
   const neverReach = (_value: never, error: string): never => {

@@ -43,7 +43,7 @@
       ]
     },
     "start:fake-github": {
-      "command": "LITDEV_ENV=local node packages/lit-dev-tools-esm/lib/fake-github-server.js",
+      "command": "cross-env LITDEV_ENV=local node packages/lit-dev-tools-esm/lib/fake-github-server.js --trace-warnings",
       "dependencies": [
         "./packages/lit-dev-tools-esm:build"
       ],
@@ -61,6 +61,7 @@
     }
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "playground-elements": "^0.21.2",
     "prettier": "^2.1.2",
     "typescript": "~4.7.4",
